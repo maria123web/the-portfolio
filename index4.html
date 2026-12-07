@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVOR | Good Food, Great Moments</title>
+
+  <!-- Google Fonts: Playfair Display for warm serif headings, Outfit for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------------
+       1. VARIABLES & RESET
+    -------------------------------------------------- */
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-dark: #1A1615;
+      --text-dark: #2C221E;
+      --text-muted: #6E625B;
+      --accent-orange: #E05A47;
+      --accent-amber: #D97706;
+      --accent-soft: #FDE8E3;
+      
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Outfit', sans-serif;
+      
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-full: 9999px;
+      
+      --shadow-soft: 0 10px 30px rgba(44, 34, 30, 0.06);
+      --shadow-hover: 0 20px 40px rgba(44, 34, 30, 0.12);
+      
+      --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* --------------------------------------------------
+       2. REUSABLE COMPONENTS & BUTTONS
+    -------------------------------------------------- */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(224, 90, 71, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: #C84735;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(224, 90, 71, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-dark);
+      border-color: rgba(44, 34, 30, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      border-color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background-color: #FFFFFF;
+      color: var(--accent-orange);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-light:hover {
+      background-color: var(--bg-cream);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background-color: var(--accent-soft);
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    /* --------------------------------------------------
+       3. NAVBAR
+    -------------------------------------------------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(44, 34, 30, 0.05);
+      padding: 1.25rem 0;
+      transition: var(--transition);
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .brand-logo span {
+      color: var(--accent-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-orange);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-orange);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* --------------------------------------------------
+       4. HERO SECTION
+    -------------------------------------------------- */
+    .hero {
+      padding-top: 130px;
+      padding-bottom: 5rem;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 4rem;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-orange);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image-container {
+      position: relative;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .hero-image-wrapper:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Decorative Food Badges */
+    .hero-floating-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background-color: var(--bg-card);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 3;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .badge-icon {
+      width: 45px;
+      height: 45px;
+      background-color: var(--accent-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-orange);
+      font-size: 1.3rem;
+    }
+
+    .badge-text h4 {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .badge-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* --------------------------------------------------
+       5. POPULAR DISHES (OUR FAVORITES)
+    -------------------------------------------------- */
+    .dishes {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem auto;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .dish-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(44, 34, 30, 0.04);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .dish-img-box {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .dish-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .dish-card:hover .dish-img-box img {
+      transform: scale(1.08);
+    }
+
+    .dish-price-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: var(--bg-card);
+      color: var(--accent-orange);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dish-content {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .dish-name {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .dish-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    /* --------------------------------------------------
+       6. ABOUT PREVIEW
+    -------------------------------------------------- */
+    .about-preview {
+      padding: 6rem 0;
+      background-color: #F3ECE2;
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content {
+      padding-right: 1rem;
+    }
+
+    .about-title {
+      font-family: var(--font-heading);
+      font-size: 3.2rem;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    /* --------------------------------------------------
+       7. SPECIAL OFFER BANNER
+    -------------------------------------------------- */
+    .special-offer {
+      padding: 7rem 0;
+      background: linear-gradient(rgba(26, 22, 21, 0.75), rgba(26, 22, 21, 0.75)),
+                  url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      text-align: center;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .offer-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .offer-title {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .offer-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    /* --------------------------------------------------
+       8. FOOTER
+    -------------------------------------------------- */
+    .footer {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 5rem 0 2rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 4rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand .brand-logo {
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.95rem;
+      max-width: 300px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: #FFFFFF;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-list li {
+      margin-bottom: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      background-color: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* --------------------------------------------------
+       9. RESPONSIVE DESIGN
+    -------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      .dishes-grid {
+        gap: 1.5rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .hero-description {
+        margin: 0 auto 2.5rem auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-floating-badge {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -20px;
+      }
+      @keyframes float {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, -8px); }
+      }
+      .dishes-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .about-content {
+        padding-right: 0;
+      }
+      .offer-title {
+        font-size: 2.5rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-desc {
+        margin: 0 auto 1.5rem auto;
+      }
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .section-title, .about-title {
+        font-size: 2.2rem;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="brand-logo">SAVOR<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#offer" class="btn btn-primary">Order Now</a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">Welcome to SAVOR</span>
+        <h1 class="hero-title">Good Food, <em>Great Moments.</em></h1>
+        <p class="hero-description">Fresh ingredients, bold flavors, and unforgettable dining experiences curated by top artisan chefs.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#contact" class="btn btn-secondary">Book a Table</a>
+        </div>
+      </div>
+
+      <div class="hero-image-container">
+        <div class="hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" alt="Appetizing Gourmet Meal at SAVOR">
+        </div>
+        <!-- Decorative Food Floating Badge -->
+        <div class="hero-floating-badge">
+          <div class="badge-icon">★</div>
+          <div class="badge-text">
+            <h4>Top Rated Culinary</h4>
+            <p>4.9 / 5 (1,200+ Reviews)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. POPULAR DISHES (OUR FAVORITES) -->
+  <section class="dishes" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Chef's Selection</span>
+        <h2 class="section-title">Our Favorites</h2>
+      </div>
+
+      <div class="dishes-grid">
+        <!-- Dish 1 -->
+        <article class="dish-card">
+          <div class="dish-img-box">
+            <span class="dish-price-tag">$18</span>
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop" alt="Classic Artisan Pizza">
+          </div>
+          <div class="dish-content">
+            <h3 class="dish-name">Classic Pizza</h3>
+            <p class="dish-desc">Hand-stretched sourdough base, San Marzano tomato sauce, fresh mozzarella, and torn basil leaves.</p>
+            <a href="#offer" class="btn btn-secondary" style="width: 100%;">Order Now</a>
+          </div>
+        </article>
+
+        <!-- Dish 2 -->
+        <article class="dish-card">
+          <div class="dish-img-box">
+            <span class="dish-price-tag">$22</span>
+            <img src="https://images.unsplash.com/photo-1621996346565-e3d5d6281270?q=80&w=800&auto=format&fit=crop" alt="Creamy Truffle Pasta">
+          </div>
+          <div class="dish-content">
+            <h3 class="dish-name">Creamy Pasta</h3>
+            <p class="dish-desc">House-made fettuccine tossed in a rich parmesan cream sauce with wild mushrooms and truffle oil.</p>
+            <a href="#offer" class="btn btn-secondary" style="width: 100%;">Order Now</a>
+          </div>
+        </article>
+
+        <!-- Dish 3 -->
+        <article class="dish-card">
+          <div class="dish-img-box">
+            <span class="dish-price-tag">$16</span>
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="Gourmet Beef Burger">
+          </div>
+          <div class="dish-content">
+            <h3 class="dish-name">Gourmet Burger</h3>
+            <p class="dish-desc">Prime Angus beef patty, aged cheddar, caramelized onions, and secret sauce on a toasted brioche bun.</p>
+            <a href="#offer" class="btn btn-secondary" style="width: 100%;">Order Now</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ABOUT PREVIEW -->
+  <section class="about-preview" id="about">
+    <div class="container about-grid">
+      <div class="about-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1000&auto=format&fit=crop" alt="Restaurant Interior & Kitchen Craft">
+      </div>
+
+      <div class="about-content">
+        <span class="badge">Our Story</span>
+        <h2 class="about-title">Made With Passion & Premium Ingredients</h2>
+        <p class="about-text">
+          At SAVOR, every dish tells a story of tradition, innovation, and culinary passion. We partner with local farmers to source the freshest organic produce and premium cuts, ensuring every bite delivers unmatched flavor and warmth.
+        </p>
+        <a href="#menu" class="btn btn-primary">Discover Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL OFFER BANNER -->
+  <section class="special-offer" id="offer">
+    <div class="container offer-content">
+      <span class="badge" style="background-color: rgba(255, 255, 255, 0.15); color: #FFFFFF;">Special Promotion</span>
+      <h2 class="offer-title">A Little More Flavor, A Little More Joy</h2>
+      <p class="offer-subtitle">Enjoy 20% off your first online order. Experience warm, comforting flavors delivered straight to your doorstep.</p>
+      <a href="#" class="btn btn-light">Order Now</a>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">SAVOR<span>.</span></a>
+          <p class="footer-desc">Crafting memorable dining experiences and warm culinary moments every day.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+            <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+            <a href="#" class="social-icon" aria-label="Twitter">TW</a>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="footer-heading">Opening Hours</h4>
+          <ul class="footer-list">
+            <li>Mon - Thu: 11:00 AM - 10:00 PM</li>
+            <li>Fri - Sat: 11:00 AM - 11:30 PM</li>
+            <li>Sunday: 10:00 AM - 9:30 PM</li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="footer-list">
+            <li>123 Culinary Avenue, Food District</li>
+            <li>+1 (555) 234-5678</li>
+            <li>hello@savorrestaurant.com</li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-list">
+            <li><a href="#" style="color: inherit;">Home</a></li>
+            <li><a href="#menu" style="color: inherit;">Our Menu</a></li>
+            <li><a href="#about" style="color: inherit;">About Us</a></li>
+            <li><a href="#contact" style="color: inherit;">Reservations</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SAVOR Restaurant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

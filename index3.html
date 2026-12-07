@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMÉ | Elegance in Every Detail</title>
+  
+  <!-- Google Fonts: Cormorant Garamond for luxury serif headings, Plus Jakarta Sans for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --------------------------------------------------
+       1. VARIABLES & RESET
+    -------------------------------------------------- */
+    :root {
+      --color-cream: #FAF8F5;
+      --color-beige: #F2ECE1;
+      --color-gold: #C5A059;
+      --color-dark: #121212;
+      --color-gray-dark: #2B2B2B;
+      --color-gray-muted: #767676;
+      --color-white: #FFFFFF;
+      
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--color-cream);
+      color: var(--color-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* --------------------------------------------------
+       2. REUSABLE COMPONENTS & BUTTONS
+    -------------------------------------------------- */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background-color: var(--color-dark);
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border: 1px solid var(--color-dark);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--color-dark);
+    }
+
+    .btn-light {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background-color: var(--color-cream);
+      color: var(--color-dark);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border: 1px solid var(--color-cream);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-light:hover {
+      background-color: transparent;
+      color: var(--color-cream);
+    }
+
+    .btn-underline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-dark);
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--color-dark);
+      width: fit-content;
+    }
+
+    .btn-underline:hover {
+      color: var(--color-gold);
+      border-color: var(--color-gold);
+    }
+
+    /* --------------------------------------------------
+       3. NAVBAR
+    -------------------------------------------------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1.5rem 0;
+      transition: var(--transition-smooth);
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: var(--color-dark);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-gray-dark);
+      font-weight: 400;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--color-gold);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--color-dark);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      color: var(--color-gold);
+    }
+
+    .bag-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      background-color: var(--color-gold);
+      color: var(--color-white);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-dark);
+    }
+
+    /* --------------------------------------------------
+       4. HERO SECTION
+    -------------------------------------------------- */
+    .hero {
+      padding-top: 100px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-content {
+      padding-right: 2rem;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--color-gold);
+      margin-bottom: 1.5rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 4.5rem;
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--color-dark);
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      color: var(--color-gray-muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      height: 78vh;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .hero-image-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    /* --------------------------------------------------
+       5. FEATURED COLLECTION
+    -------------------------------------------------- */
+    .featured {
+      padding: 8rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--color-gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--color-dark);
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .collection-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-cream);
+    }
+
+    .card-image-box {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .collection-card:hover .card-image-box img {
+      transform: scale(1.05);
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+      color: var(--color-dark);
+    }
+
+    /* --------------------------------------------------
+       6. BRAND STORY SECTION
+    -------------------------------------------------- */
+    .brand-story {
+      padding: 6rem 0;
+      background-color: var(--color-beige);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .story-image-box {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .story-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-content {
+      padding-right: 2rem;
+    }
+
+    .story-title {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      line-height: 1.1;
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .story-text {
+      font-size: 1rem;
+      color: var(--color-gray-dark);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    /* --------------------------------------------------
+       7. PROMOTIONAL BANNER
+    -------------------------------------------------- */
+    .promo-banner {
+      position: relative;
+      padding: 10rem 0;
+      background: linear-gradient(rgba(18, 18, 18, 0.45), rgba(18, 18, 18, 0.45)), 
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      text-align: center;
+      color: var(--color-cream);
+    }
+
+    .promo-content {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .promo-title {
+      font-family: var(--font-heading);
+      font-size: 4rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      line-height: 1.1;
+    }
+
+    /* --------------------------------------------------
+       8. FOOTER
+    -------------------------------------------------- */
+    .footer {
+      background-color: var(--color-dark);
+      color: var(--color-cream);
+      padding: 6rem 0 3rem 0;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 4rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .social-icon {
+      color: var(--color-cream);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 400;
+      opacity: 0.7;
+      transition: var(--transition-smooth);
+    }
+
+    .social-icon:hover {
+      opacity: 1;
+      color: var(--color-gold);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* --------------------------------------------------
+       9. RESPONSIVE DESIGN (MEDIA QUERIES)
+    -------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+      .collection-grid {
+        gap: 1.5rem;
+      }
+      .story-title {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* Hide on mobile for minimalistic look */
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .hero-content {
+        padding-right: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-title {
+        font-size: 3rem;
+      }
+      .hero-image-wrapper {
+        height: 55vh;
+      }
+      .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .story-content {
+        padding-right: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .story-image-box {
+        order: -1;
+      }
+      .promo-title {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .promo-title {
+        font-size: 2.2rem;
+      }
+      .brand-logo {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="8" x2="21" y2="8"></line>
+          <line x1="3" y1="16" x2="21" y2="16"></line>
+        </svg>
+      </button>
+
+      <a href="#" class="brand-logo">LUMÉ</a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#collection" class="nav-link">Collection</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <button class="icon-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-tag">Autumn / Winter Edition</span>
+        <h1 class="hero-title">Elegance in Every Detail</h1>
+        <p class="hero-description">Discover timeless pieces designed for your everyday style.</p>
+        <a href="#collection" class="btn-primary">Explore Collection</a>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1287&auto=format&fit=crop" alt="LUMÉ Minimal High Fashion Model">
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. FEATURED COLLECTION -->
+  <section class="featured" id="collection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Curated Selection</span>
+        <h2 class="section-title">Featured Collection</h2>
+      </div>
+
+      <div class="collection-grid">
+        <!-- Card 1 -->
+        <article class="collection-card">
+          <div class="card-image-box">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" alt="New Arrivals">
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">New Arrivals</h3>
+            <a href="#" class="btn-underline">Explore</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="collection-card">
+          <div class="card-image-box">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1000&auto=format&fit=crop" alt="Signature Collection">
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Signature Collection</h3>
+            <a href="#" class="btn-underline">Explore</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="collection-card">
+          <div class="card-image-box">
+            <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?q=80&w=1000&auto=format&fit=crop" alt="Everyday Essentials">
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Everyday Essentials</h3>
+            <a href="#" class="btn-underline">Explore</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BRAND STORY SECTION -->
+  <section class="brand-story" id="about">
+    <div class="container story-grid">
+      <div class="story-image-box">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop" alt="LUMÉ Fashion Design Craftsmanship">
+      </div>
+      <div class="story-content">
+        <span class="section-subtitle">Our Philosophy</span>
+        <h2 class="story-title">Designed for Your Style</h2>
+        <p class="story-text">
+          LUMÉ was built on the belief that true luxury lies in simplicity. We create thoughtful, minimal apparel crafted from premium fabrics, designed to blend effortlessly into your personal wardrobe while making a quiet statement of sophistication.
+        </p>
+        <a href="#" class="btn-primary">Discover More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROMOTIONAL BANNER -->
+  <section class="promo-banner">
+    <div class="container promo-content">
+      <h2 class="promo-title">New Season. New Statement.</h2>
+      <a href="#collection" class="btn-light">Shop New Arrivals</a>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">LUMÉ</div>
+        <p class="footer-tagline">Timeless luxury and refined minimalism designed for the modern wardrobe.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon">Instagram</a>
+          <a href="#" class="social-icon">Pinterest</a>
+          <a href="#" class="social-icon">Facebook</a>
+          <a href="#" class="social-icon">TikTok</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LUMÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

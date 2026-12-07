@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Farid | Creative Web Developer — Islamabad, Pakistan</title>
+  <meta name="description" content="Official portfolio of Maria Farid, a Creative Web Developer based in Islamabad, Pakistan with 1 year of experience specializing in HTML5, CSS3, JavaScript, WordPress, Elementor, and UI/UX Design." />
+  <meta name="keywords" content="Maria Farid, Creative Web Developer, Front-End Developer, WordPress Developer, Elementor Specialist, UI/UX Designer, Islamabad Web Developer, Responsive Web Design" />
+  <meta name="author" content="Maria Farid" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101010" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:title" content="Maria Farid — Creative Web Developer" />
+  <meta property="og:description" content="Turning Ideas Into Digital Experiences. Portfolio of Maria Farid — Front-End Development, WordPress, Elementor, and UI/UX Design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- JSON-LD Structured Data (Person Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Maria Farid",
+    "jobTitle": "Creative Web Developer",
+    "email": "mailto:faridmaria151@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Islamabad",
+      "addressCountry": "Pakistan"
+    },
+    "knowsAbout": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "WordPress",
+      "Elementor",
+      "Responsive Web Design",
+      "UI/UX Design",
+      "GitHub"
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Space Grotesk, Playfair Display, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#101010',
+            charcoal: '#161616',
+            elevated: '#1C1C1C',
+            cream: '#F8F6F0',
+            gold: '#E8A020',
+            goldHover: '#F3B038',
+            softgray: '#A0A0A0',
+            borderdark: '#262626',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 40px -10px rgba(232, 160, 32, 0.28)',
+            'card-elevated': '0 24px 54px -16px rgba(0, 0, 0, 0.78)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #101010;
+      --bg-charcoal: #161616;
+      --bg-elevated: #1C1C1C;
+      --text-cream: #F8F6F0;
+      --accent-gold: #E8A020;
+      --text-gray: #A0A0A0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Architectural Grid Pattern */
+    .bg-editorial-grid {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(248, 246, 240, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(248, 246, 240, 0.03) 1px, transparent 1px);
+    }
+
+    /* Fixed Glassmorphic Header */
+    .nav-glass {
+      background: rgba(16, 16, 16, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(248, 246, 240, 0.08);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101010;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A2A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E8A020;
+    }
+
+    /* Page Load Entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-enter {
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-enter-delay-1 {
+      opacity: 0;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+    }
+    .hero-enter-delay-2 {
+      opacity: 0;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* Luxury Card Elevation & Gold Border Hover */
+    .luxury-card {
+      background: linear-gradient(155deg, #181818 0%, #131313 100%);
+      border: 1px solid rgba(248, 246, 240, 0.08);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.38s ease, box-shadow 0.38s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(232, 160, 32, 0.45);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.78), 0 0 28px -10px rgba(232, 160, 32, 0.18);
+    }
+
+    /* Project Mockup Frame Subtle Scale */
+    .project-mockup-wrap {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .luxury-card:hover .project-mockup-wrap {
+      transform: scale(1.022);
+    }
+
+    /* Active Navigation Indicator */
+    .nav-link.active-nav {
+      color: #E8A020;
+    }
+
+    /* Availability Pulse */
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+    .status-dot {
+      animation: statusPulse 2.4s infinite ease-in-out;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(8, 8, 8, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-cream selection:bg-gold selection:text-obsidian">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-gold focus:text-obsidian focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- =========================================================
+       1. NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 nav-glass transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="group flex items-center gap-3 focus:outline-none" aria-label="Maria Farid Portfolio Home">
+          <div class="w-10 h-10 rounded-xl bg-elevated border border-gold/40 flex items-center justify-center font-display font-bold text-lg text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors duration-300">
+            MF
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg tracking-tight text-cream leading-none">
+              Maria Farid<span class="text-gold">.</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-softgray mt-1">
+              Creative Web Developer
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-8" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">About</a>
+          <a href="#skills" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">Skills</a>
+          <a href="#projects" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">Projects</a>
+          <a href="#process" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">Process</a>
+          <a href="#education" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">Education</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-softgray hover:text-cream transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-goldHover text-obsidian font-display font-semibold text-sm transition-all duration-300 shadow-gold-glow">
+            <span>Let&rsquo;s Talk</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-elevated border border-white/10 text-cream hover:border-gold/50 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M10 18h10" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 pt-4 pb-8 space-y-4">
+      <nav class="flex flex-col space-y-2.5" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold border-b border-white/5">About Me</a>
+        <a href="#skills" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold border-b border-white/5">Skills &amp; Technologies</a>
+        <a href="#projects" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold border-b border-white/5">Featured Projects (7)</a>
+        <a href="#process" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold border-b border-white/5">My Development Process</a>
+        <a href="#education" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold border-b border-white/5">Education &amp; Certifications</a>
+        <a href="#contact" class="mobile-nav-link py-2.5 text-base font-medium text-cream/90 hover:text-gold">Contact</a>
+      </nav>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold text-obsidian font-display font-semibold text-sm">
+          Let&rsquo;s Talk
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-36 lg:pb-28 bg-editorial-grid overflow-hidden">
+      <!-- Subtle Ambient Glows -->
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-gold/10 blur-[140px]"></div>
+      <div class="pointer-events-none absolute bottom-10 -left-24 w-[380px] h-[380px] rounded-full bg-cream/5 blur-[120px]"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-8 hero-enter">
+            <!-- Availability & Location Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-charcoal border border-white/10 text-xs sm:text-sm text-cream/90">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="status-dot absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+              </span>
+              <span class="font-medium tracking-wide">Islamabad, Pakistan &bull; Open to Local &amp; International Projects</span>
+            </div>
+
+            <!-- Required Hero Headline -->
+            <div class="space-y-4">
+              <p class="font-serif italic text-xl sm:text-2xl text-gold">
+                Maria Farid &mdash; Creative Web Developer
+              </p>
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] tracking-tight text-cream leading-[1.08]">
+                Turning Ideas Into <span class="font-serif italic font-normal text-gold">Digital Experiences.</span>
+              </h1>
+            </div>
+
+            <!-- Authentic Subtitle -->
+            <p class="text-softgray text-base sm:text-lg leading-relaxed max-w-2xl">
+              I am a Creative Web Developer based in Islamabad, Pakistan, with 1 year of experience crafting modern, responsive, and visually engaging websites—specializing in HTML5, CSS3, JavaScript, WordPress, Elementor, and user-centered UI/UX design.
+            </p>
+
+            <!-- Action CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2 hero-enter-delay-1">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gold hover:bg-goldHover text-obsidian font-display font-semibold text-sm sm:text-base transition-all duration-300 shadow-gold-glow">
+                <span>View Selected Work</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-charcoal hover:bg-elevated text-cream border border-white/15 hover:border-gold/50 font-display font-medium text-sm sm:text-base transition-all duration-300">
+                <span>Get In Touch</span>
+              </a>
+            </div>
+
+            <!-- Authentic Facts Bar -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10 max-w-xl hero-enter-delay-2">
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-cream">1 Year</p>
+                <p class="text-xs sm:text-sm text-softgray mt-1">Web Development</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-gold">7 Builds</p>
+                <p class="text-xs sm:text-sm text-softgray mt-1">Featured in Portfolio</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-cream">100%</p>
+                <p class="text-xs sm:text-sm text-softgray mt-1">Mobile-First Layouts</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Architectural Visual Composition (5 cols) -->
+          <div class="lg:col-span-5 hero-enter-delay-1">
+            <div class="relative rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8 shadow-card-elevated">
+              <!-- Top Browser Chrome -->
+              <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-white/20"></span>
+                  <span class="w-3 h-3 rounded-full bg-white/20"></span>
+                  <span class="w-3 h-3 rounded-full bg-gold"></span>
+                </div>
+                <span class="text-xs font-mono text-softgray">maria-farid / studio</span>
+              </div>
+
+              <!-- Structured Discipline Matrix -->
+              <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Core Disciplines</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-cream mt-1">Design &amp; Front-End Craft</h2>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2 h-2 rounded-full bg-gold"></span>
+                      <span class="text-sm font-medium text-cream">Front-End Development</span>
+                    </div>
+                    <span class="text-xs text-softgray font-mono">HTML5 &bull; CSS3 &bull; JS</span>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2 h-2 rounded-full bg-gold"></span>
+                      <span class="text-sm font-medium text-cream">WordPress &amp; Elementor</span>
+                    </div>
+                    <span class="text-xs text-softgray font-mono">Custom Visual Builds</span>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2 h-2 rounded-full bg-gold"></span>
+                      <span class="text-sm font-medium text-cream">UI/UX &amp; Responsive Design</span>
+                    </div>
+                    <span class="text-xs text-softgray font-mono">Mobile to Widescreen</span>
+                  </div>
+                </div>
+
+                <!-- Warm Cream Contrast Editorial Note -->
+                <div class="rounded-2xl bg-cream text-obsidian p-5">
+                  <p class="font-serif italic text-base sm:text-lg leading-snug">
+                    &ldquo;Clean structure, refined typography, and responsive layouts built to leave a lasting impression.&rdquo;
+                  </p>
+                  <div class="flex items-center justify-between mt-3 pt-3 border-t border-obsidian/10 text-xs font-medium text-obsidian/75">
+                    <span>Maria Farid</span>
+                    <span>Islamabad, Pakistan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME SECTION
+    ========================================================== -->
+    <section id="about" class="py-24 lg:py-32 border-t border-white/10 relative">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Editorial Narrative (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="inline-flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-gold"></span>
+              <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">01 / About Me</span>
+            </div>
+
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream leading-tight">
+              Crafting structured, accessible websites with <span class="font-serif italic font-normal text-gold">attention</span> to detail.
+            </h2>
+
+            <div class="space-y-5 text-softgray text-base sm:text-lg leading-relaxed">
+              <p>
+                Hello! I&rsquo;m <strong class="text-cream font-medium">Maria Farid</strong>, a Creative Web Developer based in <strong class="text-cream font-medium">Islamabad, Pakistan</strong>, with 1 year of dedicated experience building responsive, visually engaging websites.
+              </p>
+              <p>
+                Supported by an analytical academic background—including a <strong class="text-cream font-medium">Diploma of Associate Engineering (DAE)</strong> and Intermediate studies in Mathematics, Statistics &amp; Economics—I approach web development with both logical precision and creative visual sensibility.
+              </p>
+              <p>
+                Whether writing clean semantic HTML5, CSS3, and JavaScript from scratch or designing dynamic business and educational platforms using <strong class="text-cream font-medium">WordPress and Elementor</strong>, I focus on clear information architecture, smooth interactivity, and consistent performance across mobile, tablet, and desktop screens.
+              </p>
+            </div>
+
+            <!-- Two Core Value Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+              <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+                <h3 class="font-display font-semibold text-cream text-base mb-1.5">Clean Code &amp; Semantics</h3>
+                <p class="text-sm text-softgray leading-relaxed">
+                  Organized HTML5, modular CSS3, and lightweight JavaScript built for speed, SEO readiness, and accessibility.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+                <h3 class="font-display font-semibold text-cream text-base mb-1.5">WordPress &amp; Elementor Craft</h3>
+                <p class="text-sm text-softgray leading-relaxed">
+                  Flexible, client-friendly CMS websites tailored for healthcare, hospitality, education, and modern brands.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Developer Fact Sheet Card (5 cols) -->
+          <div class="lg:col-span-5 reveal reveal-delay-1">
+            <div class="rounded-3xl bg-charcoal border border-white/10 p-7 sm:p-9 space-y-6">
+              <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.2em] text-softgray">Developer Profile</span>
+                  <h3 class="font-display font-bold text-2xl text-cream mt-1">At a Glance</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold">
+                  Available
+                </span>
+              </div>
+
+              <dl class="space-y-4 text-sm sm:text-base">
+                <div class="flex items-center justify-between py-2.5 border-b border-white/5">
+                  <dt class="text-softgray">Name</dt>
+                  <dd class="font-medium text-cream">Maria Farid</dd>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-white/5">
+                  <dt class="text-softgray">Title</dt>
+                  <dd class="font-medium text-cream">Creative Web Developer</dd>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-white/5">
+                  <dt class="text-softgray">Location</dt>
+                  <dd class="font-medium text-cream">Islamabad, Pakistan</dd>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-white/5">
+                  <dt class="text-softgray">Experience</dt>
+                  <dd class="font-medium text-gold">1 Year</dd>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-white/5">
+                  <dt class="text-softgray">Specialization</dt>
+                  <dd class="font-medium text-cream text-right">HTML, CSS, JS, WordPress &amp; UI/UX</dd>
+                </div>
+                <div class="flex items-center justify-between py-2.5">
+                  <dt class="text-softgray">Email</dt>
+                  <dd class="font-medium text-cream">
+                    <a href="mailto:faridmaria151@gmail.com" class="hover:text-gold transition-colors">faridmaria151@gmail.com</a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="pt-2">
+                <a href="mailto:faridmaria151@gmail.com" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-elevated hover:bg-gold hover:text-obsidian text-cream border border-white/10 hover:border-gold font-display font-semibold text-sm transition-all duration-300">
+                  <span>Email Maria Directly</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SKILLS & TECHNOLOGIES SECTION
+    ========================================================== -->
+    <section id="skills" class="py-24 lg:py-32 bg-charcoal/50 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-14 reveal">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">02 / Technical Stack</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream">
+            Skills &amp; <span class="font-serif italic font-normal text-gold">Technologies</span>
+          </h2>
+          <p class="text-softgray text-base sm:text-lg mt-4 leading-relaxed">
+            Core technologies and design disciplines I use to take websites from wireframe to live deployment.
+          </p>
+        </div>
+
+        <!-- 8 Core Technical Skills Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <!-- 1. HTML5 -->
+          <div class="luxury-card rounded-2xl p-6 reveal">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">HTML5</h3>
+              <span class="text-xs font-mono text-gold">Structure</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Semantic document architecture, accessible landmarks, SEO metadata, and structured forms.
+            </p>
+          </div>
+
+          <!-- 2. CSS3 -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">CSS3</h3>
+              <span class="text-xs font-mono text-gold">Styling</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              CSS Grid, Flexbox, custom properties, smooth keyframe transitions, and cohesive visual styling.
+            </p>
+          </div>
+
+          <!-- 3. JavaScript -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">JavaScript</h3>
+              <span class="text-xs font-mono text-gold">Logic</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Interactive DOM components, category filters, modal previews, tabs, accordions, and form validation.
+            </p>
+          </div>
+
+          <!-- 4. WordPress -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-3">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">WordPress</h3>
+              <span class="text-xs font-mono text-gold">CMS</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Full CMS website configuration, theme customization, navigation hierarchy, and structured content pages.
+            </p>
+          </div>
+
+          <!-- 5. Elementor -->
+          <div class="luxury-card rounded-2xl p-6 reveal">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">Elementor</h3>
+              <span class="text-xs font-mono text-gold">Builder</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Custom visual page layouts, responsive device breakpoints, reusable templates, and engaging landing sections.
+            </p>
+          </div>
+
+          <!-- 6. Responsive Web Design -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">Responsive Design</h3>
+              <span class="text-xs font-mono text-gold">Adaptive</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Mobile-first fluid grids ensuring zero horizontal overflow and seamless usability on phones, tablets, and desktops.
+            </p>
+          </div>
+
+          <!-- 7. UI/UX Design -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">UI/UX Design</h3>
+              <span class="text-xs font-mono text-gold">Interface</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Clear visual hierarchy, typographic contrast, intuitive navigation journeys, and user-first card architecture.
+            </p>
+          </div>
+
+          <!-- 8. GitHub -->
+          <div class="luxury-card rounded-2xl p-6 reveal reveal-delay-3">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xl text-cream">GitHub</h3>
+              <span class="text-xs font-mono text-gold">Deployment</span>
+            </div>
+            <p class="text-sm text-softgray leading-relaxed">
+              Source version control, clean repository organization, and static web deployment via GitHub Pages.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FEATURED PROJECTS SECTION (ALL 7 ENTRIES)
+    ========================================================== -->
+    <section id="projects" class="py-24 lg:py-32 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <!-- Header & Category Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 reveal">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-3 mb-4">
+              <span class="w-8 h-[1px] bg-gold"></span>
+              <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">03 / Featured Work (7 Projects)</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream">
+              Selected <span class="font-serif italic font-normal text-gold">Projects</span>
+            </h2>
+            <p class="text-softgray text-base sm:text-lg mt-4 leading-relaxed">
+              Seven distinct web builds spanning front-end HTML/CSS/JavaScript architecture, healthcare platforms, hospitality websites, and educational portals.
+            </p>
+          </div>
+
+          <!-- Category Filter Controls -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold bg-gold text-obsidian transition-all">
+              All Projects (7)
+            </button>
+            <button type="button" data-filter="frontend" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-medium bg-charcoal text-softgray hover:text-cream border border-white/10 transition-all">
+              Front-End &amp; UI (4)
+            </button>
+            <button type="button" data-filter="healthcare-edu" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-medium bg-charcoal text-softgray hover:text-cream border border-white/10 transition-all">
+              Healthcare &amp; Education (2)
+            </button>
+            <button type="button" data-filter="hospitality" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-medium bg-charcoal text-softgray hover:text-cream border border-white/10 transition-all">
+              Hospitality (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace Local File & Screenshot Attachment Bar -->
+        <div class="mb-12 p-5 sm:p-6 rounded-2xl bg-charcoal/90 border border-gold/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 reveal">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              <span class="text-xs uppercase tracking-wider font-semibold text-gold">VS Code Workspace &amp; Screenshot Binder</span>
+            </div>
+            <p class="text-xs sm:text-sm text-softgray leading-relaxed">
+              When placed in your VS Code workspace folder alongside <code class="text-cream font-mono">index2.html</code>, <code class="text-cream font-mono">index8.html</code>, <code class="text-cream font-mono">index3.html</code>, and <code class="text-cream font-mono">index4.html</code>, each card links directly to its file. You can also attach genuine screenshots to any card below.
+            </p>
+          </div>
+          <button type="button" onclick="openScreenshotManager()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-elevated hover:bg-gold hover:text-obsidian text-cream border border-white/15 hover:border-gold font-display font-semibold text-xs transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Attach Project Screenshots</span>
+          </button>
+        </div>
+
+        <!-- 7 PROJECT CARDS GRID -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+
+          <!-- =====================================================
+               PROJECT 1: CUSTOM WEB INTERFACE — BUILD I (index2.html)
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="frontend" data-project-id="proj1">
+            <div>
+              <!-- Styled UI Preview Frame / Attached Screenshot Slot -->
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#1F1D18] via-[#151412] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#111111] border border-gold/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-gold">./index2.html</span>
+                  </div>
+                  <!-- Preview Area (Replaced automatically if user attaches screenshot) -->
+                  <div id="preview-slot-proj1" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-gold/15 text-gold font-semibold">Build I &bull; Layout Architecture</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Custom Web Interface &amp; Section Grid</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Semantic HTML5 Structure</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Responsive CSS3 Grid</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Front-End &amp; Layout</span>
+                  <span class="text-[11px] font-mono text-softgray">01 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Custom Web Interface &mdash; Build I
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  A structured front-end web layout crafted in HTML5 and CSS3, focusing on clean section flow, balanced visual spacing, and adaptive mobile-to-desktop responsiveness.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">Responsive Design</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj1')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Project Details</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <a href="./index2.html" onclick="return handleWorkspaceLink(event, './index2.html', 'Custom Web Interface — Build I')" class="inline-flex items-center gap-1 text-xs font-mono text-cream/80 hover:text-gold transition-colors">
+                  <span>Live File</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PROJECT 2: INTERACTIVE WEB EXPERIENCE — BUILD II (index8.html)
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal reveal-delay-1" data-category="frontend" data-project-id="proj2">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#172126] via-[#13181B] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#0F1417] border border-sky-400/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-sky-300">./index8.html</span>
+                  </div>
+                  <div id="preview-slot-proj2" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 font-semibold">Build II &bull; DOM Interactivity</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Interactive Web Experience &amp; UI States</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Vanilla JS Events</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Dynamic UI Components</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Interactive Front-End</span>
+                  <span class="text-[11px] font-mono text-softgray">02 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Interactive Web Experience &mdash; Build II
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  An interactive web build combining semantic HTML5 and modern CSS3 styling with JavaScript DOM manipulation for responsive user feedback and dynamic UI transitions.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">JavaScript</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj2')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Project Details</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <a href="./index8.html" onclick="return handleWorkspaceLink(event, './index8.html', 'Interactive Web Experience — Build II')" class="inline-flex items-center gap-1 text-xs font-mono text-cream/80 hover:text-gold transition-colors">
+                  <span>Live File</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PROJECT 3: EDITORIAL & LANDING PAGE CONCEPT — BUILD III (index3.html)
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal reveal-delay-2" data-category="frontend" data-project-id="proj3">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#231B24] via-[#171318] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#131014] border border-purple-400/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-purple-300">./index3.html</span>
+                  </div>
+                  <div id="preview-slot-proj3" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-purple-400/15 text-purple-300 font-semibold">Build III &bull; Visual Hierarchy</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Editorial &amp; Landing Page Concept</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Typography &amp; Contrast</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">UI/UX Card Rhythm</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">UI/UX &amp; Landing Design</span>
+                  <span class="text-[11px] font-mono text-softgray">03 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Editorial &amp; Landing Page Concept &mdash; Build III
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  A landing page build emphasizing clear visual hierarchy, typographic contrast, call-to-action placement, and fluid grid alignment across mobile and desktop viewports.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">UI/UX Design</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj3')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Project Details</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <a href="./index3.html" onclick="return handleWorkspaceLink(event, './index3.html', 'Editorial & Landing Page Concept — Build III')" class="inline-flex items-center gap-1 text-xs font-mono text-cream/80 hover:text-gold transition-colors">
+                  <span>Live File</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PROJECT 4: MULTI-SECTION WEB SHOWCASE — BUILD IV (index4.html)
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="frontend" data-project-id="proj4">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#17241D] via-[#131915] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#0F1512] border border-emerald-400/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-emerald-300">./index4.html</span>
+                  </div>
+                  <div id="preview-slot-proj4" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-400/15 text-emerald-300 font-semibold">Build IV &bull; Multi-Section Layout</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Multi-Section Web Showcase</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Navigation Architecture</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Flexbox &amp; Grid Systems</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Front-End Architecture</span>
+                  <span class="text-[11px] font-mono text-softgray">04 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Multi-Section Web Showcase &mdash; Build IV
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  A multi-section responsive web layout engineered with clean HTML5 landmarks, Flexbox alignment, and interactive JavaScript navigation behavior for intuitive user browsing.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">JavaScript</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj4')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Project Details</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <a href="./index4.html" onclick="return handleWorkspaceLink(event, './index4.html', 'Multi-Section Web Showcase — Build IV')" class="inline-flex items-center gap-1 text-xs font-mono text-cream/80 hover:text-gold transition-colors">
+                  <span>Live File</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- =====================================================
+               PROJECT 5: AMINA HOSPITAL WEBSITE
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal reveal-delay-1" data-category="healthcare-edu" data-project-id="proj5">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#14232C] via-[#121920] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#0D151B] border border-cyan-400/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-cyan-300">Healthcare Platform</span>
+                  </div>
+                  <div id="preview-slot-proj5" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-400/15 text-cyan-300 font-semibold">24/7 Patient Care &amp; Diagnostics</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Amina Hospital Multi-Page UI</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Department Tab System</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Interactive FAQ Accordion</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Healthcare Web Platform</span>
+                  <span class="text-[11px] font-mono text-softgray">05 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Amina Hospital Website
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  A multi-page healthcare website designed for patient clarity and rapid navigation—featuring custom navigation menus, nested medical department tabs, glassmorphism service cards, and JavaScript FAQ accordions.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">UI/UX</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj5')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Inspect Case Study</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <span class="text-[11px] font-mono text-softgray">Responsive Build</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PROJECT 6: GOOD FOOD, GOOD MOOD RESTAURANT WEBSITE
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal reveal-delay-2" data-category="hospitality" data-project-id="proj6">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#2A1D12] via-[#1C1612] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#16110D] border border-amber-500/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-amber-300">Hospitality &amp; Dining</span>
+                  </div>
+                  <div id="preview-slot-proj6" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Culinary &amp; Cafe Experience</span>
+                    <h4 class="font-serif italic text-base text-cream">Good Food, Good Mood</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Curated Menu Sections</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Mobile Table Inquiry</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Hospitality Website</span>
+                  <span class="text-[11px] font-mono text-softgray">06 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Good Food, Good Mood Restaurant Website
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  An inviting restaurant and dining website built with WordPress and Elementor, featuring warm visual storytelling, structured culinary menu sections, and mobile-optimized reservation inquiries.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">WordPress</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">Elementor</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">UI/UX</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj6')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Inspect Case Study</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <span class="text-[11px] font-mono text-softgray">WordPress Build</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PROJECT 7: AL ACADEMY WEBSITE
+          ====================================================== -->
+          <article class="project-card luxury-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="healthcare-edu" data-project-id="proj7">
+            <div>
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#1A1B2E] via-[#151622] to-[#101010] border-b border-white/10 overflow-hidden">
+                <div class="project-mockup-wrap rounded-2xl bg-[#11121D] border border-indigo-400/25 overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-black/40">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                    </div>
+                    <span class="text-[10px] font-mono text-indigo-300">Education Portal</span>
+                  </div>
+                  <div id="preview-slot-proj7" class="p-4 space-y-2.5">
+                    <span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-400/15 text-indigo-300 font-semibold">Academic &amp; Skill Training</span>
+                    <h4 class="font-display font-bold text-sm text-cream">Al Academy Course Portal</h4>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Course Catalog Cards</div>
+                      <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-softgray">Student Enrollment Flow</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Education &amp; E-Learning</span>
+                  <span class="text-[11px] font-mono text-softgray">07 / 07</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-cream">
+                  Al Academy Website
+                </h3>
+                <p class="text-softgray text-sm leading-relaxed">
+                  An educational website structured for clear course discovery, academic program highlights, and accessible student admission inquiries across mobile and desktop screens.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">WordPress</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">Elementor</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-elevated border border-white/10 text-[11px] text-cream/90">CSS3</span>
+              </div>
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button type="button" onclick="openProjectModal('proj7')" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-gold hover:text-goldHover transition-colors">
+                  <span>Inspect Case Study</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <span class="text-[11px] font-mono text-softgray">Education Build</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. MY DEVELOPMENT PROCESS SECTION
+    ========================================================== -->
+    <section id="process" class="py-24 lg:py-32 bg-charcoal/50 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-16 reveal">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">04 / How I Work</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream">
+            My Development <span class="font-serif italic font-normal text-gold">Process</span>
+          </h2>
+          <p class="text-softgray text-base sm:text-lg mt-4 leading-relaxed">
+            A disciplined four-step workflow designed to keep every website clear, visually cohesive, and responsive from day one.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="luxury-card rounded-3xl p-7 relative reveal">
+            <span class="font-serif italic text-4xl text-gold block mb-6">01.</span>
+            <h3 class="font-display font-bold text-xl text-cream mb-3">Discovery &amp; Wireframing</h3>
+            <p class="text-sm text-softgray leading-relaxed">
+              Clarifying website goals, audience needs, and content structure—mapping out intuitive navigation and clean wireframes before building.
+            </p>
+          </div>
+
+          <div class="luxury-card rounded-3xl p-7 relative reveal reveal-delay-1">
+            <span class="font-serif italic text-4xl text-gold block mb-6">02.</span>
+            <h3 class="font-display font-bold text-xl text-cream mb-3">UI/UX &amp; Visual Craft</h3>
+            <p class="text-sm text-softgray leading-relaxed">
+              Selecting harmonious color palettes, legible typography pairings, and balanced spacing so every page feels modern and effortless to scan.
+            </p>
+          </div>
+
+          <div class="luxury-card rounded-3xl p-7 relative reveal reveal-delay-2">
+            <span class="font-serif italic text-4xl text-gold block mb-6">03.</span>
+            <h3 class="font-display font-bold text-xl text-cream mb-3">Clean Front-End &amp; CMS Build</h3>
+            <p class="text-sm text-softgray leading-relaxed">
+              Writing semantic HTML5, modular CSS3, and interactive JavaScript—or building tailored WordPress &amp; Elementor layouts with clean structure.
+            </p>
+          </div>
+
+          <div class="luxury-card rounded-3xl p-7 relative reveal reveal-delay-3">
+            <span class="font-serif italic text-4xl text-gold block mb-6">04.</span>
+            <h3 class="font-display font-bold text-xl text-cream mb-3">Responsive QA &amp; Launch</h3>
+            <p class="text-sm text-softgray leading-relaxed">
+              Testing every breakpoint across mobile, tablet, and desktop viewports, verifying links and accessibility, and deploying smoothly to production.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- =========================================================
+         7. EDUCATION & CERTIFICATIONS SECTION
+    ========================================================== -->
+    <section id="education" class="py-24 lg:py-32 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          
+          <!-- Left Overview (5 cols) -->
+          <div class="lg:col-span-5 space-y-5 reveal">
+            <div class="inline-flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-gold"></span>
+              <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">05 / Credentials</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream leading-tight">
+              Education &amp; <span class="font-serif italic font-normal text-gold">Foundations</span>
+            </h2>
+            <p class="text-softgray text-base leading-relaxed">
+              An engineering and analytical academic background paired with hands-on web development training and real project execution.
+            </p>
+
+            <div class="p-6 rounded-2xl bg-charcoal border border-gold/25 mt-6">
+              <span class="text-xs uppercase tracking-widest text-gold font-semibold">Practical Skill Focus</span>
+              <h3 class="font-display font-bold text-lg text-cream mt-1.5">Front-End &amp; WordPress Web Development</h3>
+              <p class="text-sm text-softgray mt-2 leading-relaxed">
+                Focused practical experience in HTML5, CSS3, JavaScript, WordPress, Elementor visual page building, UI/UX principles, and GitHub version control.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Academic Cards (7 cols) -->
+          <div class="lg:col-span-7 space-y-5 reveal reveal-delay-1">
+            
+            <div class="luxury-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block text-xs font-mono text-gold bg-gold/10 px-3 py-1 rounded-full">Technical Education</span>
+                <h3 class="font-display font-bold text-xl text-cream pt-1">
+                  Diploma of Associate Engineering (DAE)
+                </h3>
+                <p class="text-sm text-softgray">
+                  Engineering &amp; Technical Studies &bull; Pakistan
+                </p>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <span class="text-xs uppercase tracking-wider text-softgray">Completed</span>
+              </div>
+            </div>
+
+            <div class="luxury-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block text-xs font-mono text-gold bg-gold/10 px-3 py-1 rounded-full">Higher Secondary (HSSC)</span>
+                <h3 class="font-display font-bold text-xl text-cream pt-1">
+                  Intermediate &mdash; Mathematics, Statistics &amp; Economics
+                </h3>
+                <p class="text-sm text-softgray">
+                  Islamabad Model College for Girls (IMCG) F-7/2, Islamabad
+                </p>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <span class="text-xs uppercase tracking-wider text-softgray">Islamabad</span>
+              </div>
+            </div>
+
+            <div class="luxury-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block text-xs font-mono text-gold bg-gold/10 px-3 py-1 rounded-full">Secondary School (SSC)</span>
+                <h3 class="font-display font-bold text-xl text-cream pt-1">
+                  Matriculation (Secondary School Certificate)
+                </h3>
+                <p class="text-sm text-softgray">
+                  Fauji Foundation School
+                </p>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <span class="text-xs uppercase tracking-wider text-softgray">Completed</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT SECTION
+    ========================================================== -->
+    <section id="contact" class="py-24 lg:py-32 bg-charcoal/60 border-t border-white/10 relative overflow-hidden">
+      <div class="pointer-events-none absolute -bottom-32 right-0 w-[450px] h-[450px] rounded-full bg-gold/10 blur-[140px]"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Left Direct Contact Information (5 cols) -->
+          <div class="lg:col-span-5 space-y-8 reveal">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-8 h-[1px] bg-gold"></span>
+                <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">06 / Contact</span>
+              </div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-cream leading-tight">
+                Let&rsquo;s build your next <span class="font-serif italic font-normal text-gold">digital</span> presence.
+              </h2>
+              <p class="text-softgray text-base leading-relaxed">
+                Available for freelance web design, WordPress &amp; Elementor development, front-end builds, and remote collaborations across Pakistan, Dubai/UAE, and international timezones.
+              </p>
+            </div>
+
+            <!-- Direct Email & Location Cards -->
+            <div class="space-y-4">
+              <!-- Email Card with mailto:faridmaria151@gmail.com -->
+              <div class="p-5 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-xs uppercase tracking-wider text-softgray block">Direct Email</span>
+                  <a href="mailto:faridmaria151@gmail.com" class="font-display font-semibold text-base sm:text-lg text-cream hover:text-gold transition-colors truncate block">
+                    faridmaria151@gmail.com
+                  </a>
+                </div>
+                <button type="button" id="copy-email-btn" onclick="copyEmailAddress()" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-gold hover:text-obsidian text-cream border border-white/10 text-xs font-semibold transition-all shrink-0" aria-label="Copy email address">
+                  Copy Email
+                </button>
+              </div>
+
+              <!-- Location Card -->
+              <div class="p-5 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-softgray block">Location</span>
+                  <span class="font-display font-semibold text-base sm:text-lg text-cream">Islamabad, Pakistan</span>
+                </div>
+                <span class="text-xs font-mono text-gold bg-gold/10 px-3 py-1 rounded-full">PKT (UTC+5)</span>
+              </div>
+
+              <!-- Direct Mailto Action Link -->
+              <a href="mailto:faridmaria151@gmail.com?subject=Web%20Development%20Inquiry%20for%20Maria%20Farid" class="p-5 rounded-2xl bg-obsidian border border-white/10 hover:border-gold/50 flex items-center justify-between transition-all group">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-softgray block">Quick Action</span>
+                  <span class="font-display font-semibold text-base sm:text-lg text-cream group-hover:text-gold transition-colors">Open Default Email App</span>
+                </div>
+                <svg class="w-5 h-5 text-softgray group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form (7 cols) -->
+          <div class="lg:col-span-7 reveal reveal-delay-1">
+            <form id="contact-form" class="rounded-3xl bg-obsidian border border-white/10 p-7 sm:p-10 space-y-6 shadow-card-elevated" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="sender-name" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">Your Name *</label>
+                  <input type="text" id="sender-name" name="name" required placeholder="e.g. Tariq Al Mansoori" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-cream placeholder-softgray/50 focus:outline-none focus:border-gold transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">Email Address *</label>
+                  <input type="email" id="sender-email" name="email" required placeholder="e.g. name@company.com" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-cream placeholder-softgray/50 focus:outline-none focus:border-gold transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-type" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">Project Type</label>
+                <select id="project-type" name="scope" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-cream focus:outline-none focus:border-gold transition-colors">
+                  <option value="Custom Front-End Website (HTML5 / CSS3 / JS)">Custom Front-End Website (HTML5 / CSS3 / JS)</option>
+                  <option value="WordPress & Elementor Business Website">WordPress &amp; Elementor Business Website</option>
+                  <option value="UI/UX Design & Responsive Layout">UI/UX Design &amp; Responsive Layout</option>
+                  <option value="Remote / Freelance Collaboration">Remote / Freelance Collaboration</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">Message *</label>
+                <textarea id="sender-message" name="message" rows="4" required placeholder="Share your project details, goals, or timeline..." class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-cream placeholder-softgray/50 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Accessible Status Feedback Box -->
+              <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold hover:bg-goldHover text-obsidian font-display font-semibold text-base transition-all duration-300 shadow-gold-glow">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. PROFESSIONAL FOOTER
+  ========================================================== -->
+  <footer class="bg-obsidian border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-elevated border border-gold/40 flex items-center justify-center font-display font-bold text-sm text-gold">
+            MF
+          </div>
+          <div>
+            <p class="font-display font-bold text-cream text-base">Maria Farid</p>
+            <p class="text-xs text-softgray">Creative Web Developer &bull; Islamabad, Pakistan</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6 text-sm text-softgray" aria-label="Footer Navigation">
+          <a href="#about" class="hover:text-cream transition-colors">About</a>
+          <a href="#skills" class="hover:text-cream transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-cream transition-colors">Projects</a>
+          <a href="#process" class="hover:text-cream transition-colors">Process</a>
+          <a href="#education" class="hover:text-cream transition-colors">Education</a>
+          <a href="#contact" class="hover:text-cream transition-colors">Contact</a>
+        </nav>
+
+        <a href="#hero" class="inline-flex items-center gap-2 text-xs font-display font-semibold uppercase tracking-wider text-gold hover:text-goldHover transition-colors">
+          <span>Back to Top</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-softgray">
+        <p>&copy; <span id="current-year"></span> Maria Farid. All rights reserved.</p>
+        <p>
+          <a href="mailto:faridmaria151@gmail.com" class="hover:text-gold transition-colors">faridmaria151@gmail.com</a>
+          &bull; Built with Semantic HTML5, CSS3 &amp; JavaScript
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: PROJECT CASE STUDY & DETAILS
+  ========================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-charcoal border border-white/15 p-6 sm:p-9 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeProjectModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-elevated hover:bg-gold hover:text-obsidian text-cream flex items-center justify-center transition-colors" aria-label="Close project details modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-6">
+        <div>
+          <span id="modal-category" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Category</span>
+          <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-cream mt-1.5">Project Title</h3>
+          <p id="modal-source" class="text-xs font-mono text-softgray mt-1">Source: index.html</p>
+        </div>
+
+        <p id="modal-description" class="text-softgray text-sm sm:text-base leading-relaxed">
+          Project description.
+        </p>
+
+        <div class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-3">
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-cream">Key Highlights &amp; Structure</h4>
+          <ul id="modal-features" class="space-y-2 text-sm text-softgray list-disc list-inside">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-semibold text-xs uppercase tracking-wider text-softgray mb-2.5">Technologies Used</h4>
+          <div id="modal-tech" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <a id="modal-live-link" href="#projects" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-display font-semibold text-sm transition-colors">
+            <span>Open Workspace File</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-elevated text-cream hover:bg-gold hover:text-obsidian text-sm font-medium transition-colors ml-auto">
+            Close Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LOCAL SCREENSHOT BINDER (ALLOWS ATTACHING REAL SCREENSHOTS)
+  ========================================================== -->
+  <div id="screenshot-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="screenshot-modal-title">
+    <div class="relative w-full max-w-xl rounded-3xl bg-charcoal border border-white/15 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeScreenshotManager()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-elevated hover:bg-gold hover:text-obsidian text-cream flex items-center justify-center transition-colors" aria-label="Close screenshot manager">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-5">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Visual Customization</span>
+          <h3 id="screenshot-modal-title" class="font-display font-bold text-2xl text-cream mt-1">Attach Genuine Project Screenshots</h3>
+          <p class="text-xs sm:text-sm text-softgray mt-2 leading-relaxed">
+            Select a project card below and choose a real screenshot image from your computer to preview it directly inside the portfolio card frame.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="screenshot-target-project" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">1. Choose Project Card</label>
+            <select id="screenshot-target-project" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-cream text-sm focus:outline-none focus:border-gold">
+              <option value="proj1">01. Custom Web Interface &mdash; Build I (index2.html)</option>
+              <option value="proj2">02. Interactive Web Experience &mdash; Build II (index8.html)</option>
+              <option value="proj3">03. Editorial &amp; Landing Page Concept &mdash; Build III (index3.html)</option>
+              <option value="proj4">04. Multi-Section Web Showcase &mdash; Build IV (index4.html)</option>
+              <option value="proj5">05. Amina Hospital Website</option>
+              <option value="proj6">06. Good Food, Good Mood Restaurant Website</option>
+              <option value="proj7">07. Al Academy Website</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="screenshot-file-input" class="block text-xs uppercase tracking-wider text-softgray font-semibold mb-2">2. Select Screenshot Image (PNG / JPG / WebP)</label>
+            <input type="file" id="screenshot-file-input" accept="image/*" class="w-full text-sm text-softgray file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-gold file:text-obsidian hover:file:bg-goldHover cursor-pointer" />
+          </div>
+
+          <div id="screenshot-status" class="hidden rounded-xl p-3 text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeScreenshotManager()" class="px-5 py-2.5 rounded-full bg-elevated hover:bg-gold hover:text-obsidian text-cream text-xs font-display font-semibold transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION FOR WORKSPACE LINKS
+  ========================================================== -->
+  <div id="workspace-toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-charcoal border border-gold/40 p-4 shadow-2xl text-xs sm:text-sm text-cream" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+  ========================================================== -->
+  <script>
+    // 1. Dynamic Copyright Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 2. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 3. Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -30px 0px'
+    });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 4. Active Section Highlighting on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active-nav');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active-nav');
+        }
+      });
+    }, { passive: true });
+
+    // 5. Interactive Category Filter for All 7 Projects
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
+          b.classList.add('bg-charcoal', 'text-softgray', 'font-medium', 'border', 'border-white/10');
+        });
+        btn.classList.remove('bg-charcoal', 'text-softgray', 'font-medium', 'border', 'border-white/10');
+        btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+            requestAnimationFrame(() => card.classList.add('visible'));
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 6. Detailed Project Data for All 7 Projects
+    const projectCatalog = {
+      proj1: {
+        category: 'Front-End & Layout Architecture • Project 01',
+        title: 'Custom Web Interface — Build I',
+        source: 'Workspace File: index2.html',
+        description: 'A dedicated front-end web layout developed with semantic HTML5 and structured CSS3, emphasizing clean visual hierarchy, balanced whitespace, and responsive behavior across mobile and desktop screens.',
+        features: [
+          'Semantic HTML5 sectioning for clarity and accessibility.',
+          'Responsive CSS3 layout grids engineered without horizontal overflow.',
+          'Consistent typographic scale and clear visual flow.'
+        ],
+        tech: ['HTML5', 'CSS3', 'Responsive Web Design', 'UI/UX'],
+        fileUrl: './index2.html'
+      },
+      proj2: {
+        category: 'Interactive Front-End • Project 02',
+        title: 'Interactive Web Experience — Build II',
+        source: 'Workspace File: index8.html',
+        description: 'An interactive web page build combining clean HTML5 and CSS3 styling with JavaScript DOM event handling to create responsive user interactions and engaging visual states.',
+        features: [
+          'Vanilla JavaScript DOM interactivity for dynamic content states.',
+          'Smooth hover transitions and mobile-friendly touch targets.',
+          'Clean separation of markup, styling, and script logic.'
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+        fileUrl: './index8.html'
+      },
+      proj3: {
+        category: 'UI/UX & Landing Design • Project 03',
+        title: 'Editorial & Landing Page Concept — Build III',
+        source: 'Workspace File: index3.html',
+        description: 'A focused landing page design highlighting structured content blocks, strong typographic contrast, and adaptable Flexbox/Grid layout patterns across screen sizes.',
+        features: [
+          'Editorial content hierarchy designed for effortless readability.',
+          'Fluid responsive breakpoints tested for mobile, tablet, and laptop viewports.',
+          'Accessible color contrast and clean call-to-action sections.'
+        ],
+        tech: ['HTML5', 'CSS3', 'UI/UX Design', 'Responsive Web Design'],
+        fileUrl: './index3.html'
+      },
+      proj4: {
+        category: 'Front-End Architecture • Project 04',
+        title: 'Multi-Section Web Showcase — Build IV',
+        source: 'Workspace File: index4.html',
+        description: 'A multi-section web layout combining structured navigation, responsive card grids, and interactive JavaScript UI behavior for cohesive user browsing.',
+        features: [
+          'Structured multi-section layout with intuitive anchor navigation.',
+          'Modular CSS3 styling with clean card elevation and spacing.',
+          'Cross-browser compatible HTML5 and JavaScript implementation.'
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'UI/UX Design'],
+        fileUrl: './index4.html'
+      },
+      proj5: {
+        category: 'Healthcare Web Platform • Project 05',
+        title: 'Amina Hospital Website',
+        source: 'Multi-Page Healthcare Web Project',
+        description: 'A responsive healthcare web platform built to help patients and visitors navigate clinical departments, hospital services, and patient FAQs with clarity and ease.',
+        features: [
+          'Custom responsive navigation bar with clear medical department hierarchy.',
+          'Interactive nested service tabs powered by vanilla JavaScript.',
+          'Glassmorphism information cards and accessible FAQ accordion system.'
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design', 'UI/UX Design'],
+        fileUrl: ''
+      },
+      proj6: {
+        category: 'Hospitality & Dining • Project 06',
+        title: 'Good Food, Good Mood Restaurant Website',
+        source: 'WordPress & Elementor Hospitality Project',
+        description: 'An inviting restaurant and culinary website created with WordPress and Elementor, showcasing curated menu sections, warm brand presentation, and mobile-friendly table inquiry flows.',
+        features: [
+          'Visual storytelling layout tailored for restaurant and cafe guests.',
+          'Organized menu sections with scannable dish descriptions and pricing.',
+          'Fully responsive Elementor breakpoints optimized for mobile diners.'
+        ],
+        tech: ['WordPress', 'Elementor', 'CSS3', 'Responsive Web Design', 'UI/UX Design'],
+        fileUrl: ''
+      },
+      proj7: {
+        category: 'Education & E-Learning • Project 07',
+        title: 'Al Academy Website',
+        source: 'Educational & Course Portal Project',
+        description: 'An academic and skill-training website structured for clear course catalog browsing, program highlights, and accessible student admission inquiries.',
+        features: [
+          'Clear course directory presentation with structured syllabus highlights.',
+          'Student-centered navigation designed to minimize friction on mobile devices.',
+          'Maintainable WordPress & Elementor content architecture.'
+        ],
+        tech: ['WordPress', 'Elementor', 'HTML5', 'CSS3', 'Responsive Design'],
+        fileUrl: ''
+      }
+    };
+
+    const projectModal = document.getElementById('project-modal');
+    const modalCategory = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSource = document.getElementById('modal-source');
+    const modalDescription = document.getElementById('modal-description');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalTech = document.getElementById('modal-tech');
+    const modalLiveLink = document.getElementById('modal-live-link');
+
+    function openProjectModal(key) {
+      const item = projectCatalog[key];
+      if (!item) return;
+
+      modalCategory.textContent = item.category;
+      modalTitle.textContent = item.title;
+      modalSource.textContent = item.source;
+      modalDescription.textContent = item.description;
+
+      modalFeatures.innerHTML = item.features.map(f => `<li>${f}</li>`).join('');
+      modalTech.innerHTML = item.tech.map(t => `<span class="px-3 py-1 rounded-full bg-elevated border border-white/10 text-xs text-cream">${t}</span>`).join('');
+
+      if (item.fileUrl) {
+        modalLiveLink.href = item.fileUrl;
+        modalLiveLink.classList.remove('hidden');
+        modalLiveLink.onclick = (e) => handleWorkspaceLink(e, item.fileUrl, item.title);
+      } else {
+        modalLiveLink.classList.add('hidden');
+      }
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // 7. Safe Workspace File Link Handler (Checks if running in standalone preview vs VS Code folder)
+    function handleWorkspaceLink(event, filePath, projectName) {
+      // If hosted on a web canvas blob/srcdoc without sibling files, inform user gracefully while allowing real local/GitHub Pages navigation
+      if (window.location.protocol === 'about:' || window.location.protocol === 'blob:') {
+        event.preventDefault();
+        showWorkspaceToast(`"${projectName}" links to "${filePath}". Open this portfolio from your VS Code workspace folder or GitHub Pages repository to launch "${filePath}" directly.`);
+        return false;
+      }
+      return true;
+    }
+
+    function showWorkspaceToast(message) {
+      const toast = document.getElementById('workspace-toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5000);
+    }
+
+    // 8. Genuine Local Screenshot Attachment Manager
+    const screenshotModal = document.getElementById('screenshot-modal');
+    const screenshotTargetSelect = document.getElementById('screenshot-target-project');
+    const screenshotFileInput = document.getElementById('screenshot-file-input');
+    const screenshotStatus = document.getElementById('screenshot-status');
+
+    function openScreenshotManager() {
+      screenshotStatus.classList.add('hidden');
+      screenshotFileInput.value = '';
+      screenshotModal.classList.remove('hidden');
+      screenshotModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeScreenshotManager() {
+      screenshotModal.classList.add('hidden');
+      screenshotModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    screenshotModal.addEventListener('click', (e) => {
+      if (e.target === screenshotModal) closeScreenshotManager();
+    });
+
+    screenshotFileInput.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+
+      const targetId = screenshotTargetSelect.value;
+      const previewSlot = document.getElementById(`preview-slot-${targetId}`);
+      if (!previewSlot) return;
+
+      const objectUrl = URL.createObjectURL(file);
+      previewSlot.className = 'p-0 overflow-hidden';
+      previewSlot.innerHTML = `<img src="${objectUrl}" alt="Project screenshot preview" class="w-full h-40 object-cover object-top block" />`;
+
+      screenshotStatus.textContent = `Screenshot "${file.name}" attached to ${screenshotTargetSelect.options[screenshotTargetSelect.selectedIndex].text}!`;
+      screenshotStatus.classList.remove('hidden');
+    });
+
+    // Global Escape Key Handler for Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!projectModal.classList.contains('hidden')) closeProjectModal();
+        if (!screenshotModal.classList.contains('hidden')) closeScreenshotManager();
+      }
+    });
+
+    // 9. One-Click Copy Email (faridmaria151@gmail.com)
+    function copyEmailAddress() {
+      const email = 'faridmaria151@gmail.com';
+      const btn = document.getElementById('copy-email-btn');
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'Copied!';
+        btn.classList.add('bg-gold', 'text-obsidian');
+        setTimeout(() => {
+          btn.textContent = 'Copy Email';
+          btn.classList.remove('bg-gold', 'text-obsidian');
+        }, 2200);
+      } catch (err) {
+        btn.textContent = email;
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 10. Contact Form Validation & Direct mailto:faridmaria151@gmail.com Handoff
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const scope = document.getElementById('project-type').value;
+      const message = document.getElementById('sender-message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        showFormFeedback('Please fill in your name, email address, and message before sending.', 'error');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        showFormFeedback('Please enter a valid email address.', 'error');
+        return;
+      }
+
+      showFormFeedback(
+        `Thank you, ${name}! Preparing your email to faridmaria151@gmail.com...`,
+        'success'
+      );
+
+      const subject = encodeURIComponent(`Portfolio Inquiry: ${scope} — from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject Type: ${scope}\n\nMessage:\n${message}`);
+
+      setTimeout(() => {
+        window.location.href = `mailto:faridmaria151@gmail.com?subject=${subject}&body=${body}`;
+      }, 500);
+
+      contactForm.reset();
+    });
+
+    function showFormFeedback(text, type) {
+      formFeedback.textContent = text;
+      formFeedback.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-300', 'border-rose-500/30', 'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+      formFeedback.classList.add('border');
+
+      if (type === 'error') {
+        formFeedback.classList.add('bg-rose-500/15', 'text-rose-300', 'border-rose-500/30');
+      } else {
+        formFeedback.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+      }
+    }
+  </script>
+</body>
+</html>
